@@ -1,0 +1,19 @@
+{
+    "Operaciones": [
+        {
+            "Operacion": "SUMA",
+            "Valor1": 5;
+            "Valor2": 3
+        };
+        {
+            "Operacion": "MULTIPLICACION";
+            "Valor1": 10
+        };
+        {
+            "Operacion": "RESTA";
+            "Valor1": 8;
+            "Valor2": 2;
+        }
+    ];
+    "Texto": "Cadena sin cerrar
+}

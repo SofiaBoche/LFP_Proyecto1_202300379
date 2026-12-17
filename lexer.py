@@ -59,29 +59,24 @@ class AnalizadorLexico:
             char = self._mirar()
             inicio_fila = self.fila
             inicio_col = self.columna
-
-            # Ignorar espacios en blanco y saltos de línea
+            
             if char in (' ', '\t', '\r', '\n'):
                 self._avanzar()
                 continue
-
-            # Delimitadores y separadores de LSON
+            
             if char in simbolos:
                 self._avanzar()
                 self.tokens.append(Token(simbolos[char], char, inicio_fila, inicio_col))
                 continue
 
-            # Estado 1: Cadenas entre comillas dobles (sin saltos de línea)
             if char == '"':
                 self._leer_cadena(inicio_fila, inicio_col)
                 continue
 
-            # Estado 2 y 3: Números enteros o decimales con signo negativo opcional
             if char.isdigit() or char == '-':
                 self._leer_numero(inicio_fila, inicio_col)
                 continue
 
-            # Cualquier otro símbolo (como comas ',' o letras sin comillas) es error léxico
             self._avanzar()
             self.errores.append(
                 ErrorAnalizador(

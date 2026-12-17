@@ -1,0 +1,31 @@
+{
+    "Operaciones": [
+        {
+            "Operacion": "DIVISION";
+            "Valor1": 10;
+            "Valor2": 0
+        };
+        {
+            "Operacion": "MOD";
+            "Valor1": 15;
+            "Valor2": 0
+        };
+        {
+            "Operacion": "INVERSO";
+            "Valor1": 0
+        };
+        {
+            "Operacion": "RAIZ";
+            "Valor1": -16;
+            "Valor2": 2
+        };
+        {
+            "Operacion": "TANGENTE";
+            "Valor1": 90
+        }
+    ];
+    "Texto": "Pruebas de dominio matematico";
+    "Color-Fondo-Nodo": "Verde";
+    "Color-Fuente-Nodo": "Blanco";
+    "Forma-Nodo": "Rectangulo"
+}

@@ -1,0 +1,48 @@
+{
+    "Operaciones": [
+        {
+            "Operacion": "SUMA";
+            "Valor1": 4.5;
+            "Valor2": 5.32
+        };
+        {
+            "Operacion": "RESTA";
+            "Valor1": 4.5;
+            "Valor2": {
+                "Operacion": "POTENCIA";
+                "Valor1": 10;
+                "Valor2": 3
+            }
+        };
+        {
+            "Operacion": "RAIZ";
+            "Valor1": 81;
+            "Valor2": 2
+        };
+        {
+            "Operacion": "MOD";
+            "Valor1": 25;
+            "Valor2": 4
+        };
+        {
+            "Operacion": "INVERSO";
+            "Valor1": 4
+        };
+        {
+            "Operacion": "SENO";
+            "Valor1": 90
+        };
+        {
+            "Operacion": "COSENO";
+            "Valor1": 0
+        };
+        {
+            "Operacion": "TANGENTE";
+            "Valor1": 45
+        }
+    ];
+    "Texto": "Resultado de operaciones";
+    "Color-Fondo-Nodo": "Amarillo";
+    "Color-Fuente-Nodo": "Rojo";
+    "Forma-Nodo": "Circulo"
+}

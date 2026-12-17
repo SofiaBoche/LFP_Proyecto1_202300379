@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados LSON - 202300379</title>
+    <style>
+        :root {
+            --olive: #5D5C31;
+            --burgundy: #8C2B32;
+            --white: #FFFFFF;
+            --black: #000000;
+            --bg-page: #F7F6F2;
+            --border-subtle: #E2E0D8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--black);
+            line-height: 1.5;
+            padding-bottom: 48px;
+        }
+
+        /* Encabezado Principal */
+        .hero-header {
+            background-color: var(--burgundy);
+            color: var(--white);
+            padding: 36px 40px;
+            border-bottom: 5px solid var(--black);
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background-color: var(--black);
+            color: var(--white);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            margin-bottom: 10px;
+        }
+
+        .hero-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .hero-meta {
+            font-size: 14px;
+            background-color: rgba(0, 0, 0, 0.25);
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 28px 24px 0 24px;
+        }
+
+        /* Tarjetas de Métricas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+
+        .stat-card {
+            background-color: var(--white);
+            border: 1px solid var(--black);
+            border-top: 4px solid var(--olive);
+            padding: 18px 20px;
+            box-shadow: 4px 4px 0px var(--black);
+        }
+
+        .stat-card.accent-burgundy {
+            border-top-color: var(--burgundy);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--olive);
+            font-weight: 700;
+        }
+
+        .stat-card.accent-burgundy .stat-label {
+            color: var(--burgundy);
+        }
+
+        .stat-value {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--black);
+            margin-top: 4px;
+        }
+
+        /* Secciones y Tablas */
+        .section-block {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--black);
+        }
+
+        .section-num {
+            background-color: var(--burgundy);
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 3px 9px;
+        }
+
+        .table-wrapper {
+            background-color: var(--white);
+            border: 1px solid var(--black);
+            box-shadow: 4px 4px 0px var(--black);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        thead th {
+            background-color: var(--olive);
+            color: var(--white);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.8px;
+            padding: 13px 16px;
+            text-align: left;
+            border-bottom: 2px solid var(--black);
+        }
+
+        tbody td {
+            padding: 11px 16px;
+            border-bottom: 1px solid var(--border-subtle);
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background-color: #F2F1EC;
+        }
+
+        .col-num {
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+            width: 70px;
+        }
+
+        .col-res {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .lexema-pill {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background-color: #F2F1EC;
+            border: 1px solid #D5D2C6;
+            padding: 2px 7px;
+            font-size: 13px;
+            color: var(--black);
+        }
+
+        .badge-token {
+            display: inline-block;
+            background-color: var(--olive);
+            color: var(--white);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-error {
+            display: inline-block;
+            background-color: var(--burgundy);
+            color: var(--white);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .status-ok {
+            display: inline-block;
+            background-color: var(--olive);
+            color: var(--white);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 10px;
+        }
+
+        .status-err {
+            display: inline-block;
+            background-color: var(--burgundy);
+            color: var(--white);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 10px;
+        }
+
+        .empty-msg {
+            text-align: center;
+            padding: 24px;
+            color: var(--olive);
+            font-style: italic;
+        }
+
+        /* Árboles de Operaciones */
+        .tree-card {
+            background-color: var(--white);
+            border: 1px solid var(--black);
+            box-shadow: 4px 4px 0px var(--black);
+            margin-bottom: 24px;
+        }
+
+        .tree-header {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tree-title {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .tree-result {
+            background-color: var(--burgundy);
+            color: var(--white);
+            padding: 3px 10px;
+            font-size: 13px;
+            font-weight: 700;
+            font-family: 'Consolas', monospace;
+        }
+
+        .tree-canvas {
+            padding: 20px;
+            overflow-x: auto;
+            display: flex;
+            justify-content: center;
+            background-color: var(--white);
+        }
+    </style>
+</head>
+<body>
+    <header class="hero-header">
+        <div class="hero-inner">
+            <div>
+                <span class="hero-tag">Analizador Léxico LSON · FIUSAC</span>
+                <h1>Resultado de operaciones</h1>
+            </div>
+            <div class="hero-meta">
+                <strong>Carné:</strong> 202300379
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Lexemas Reconocidos</div>
+                <div class="stat-value">129</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Operaciones Exitosas</div>
+                <div class="stat-value">8 / 8</div>
+            </div>
+            <div class="stat-card accent-burgundy">
+                <div class="stat-label">Errores Detectados</div>
+                <div class="stat-value">0</div>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <h2 class="section-title"><span class="section-num">01</span> Tabla de Lexemas</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Lexema</th>
+                            <th>Tipo de Token</th>
+                            <th>Fila</th>
+                            <th>Columna</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            <tr>
+                <td class="col-num">1</td>
+                <td><code class="lexema-pill">{</code></td>
+                <td><span class="badge-token">LLAVE_ABRE</span></td>
+                <td class="col-num">1</td>
+                <td class="col-num">1</td>
+            </tr>
+            <tr>
+                <td class="col-num">2</td>
+                <td><code class="lexema-pill">"Operaciones"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">2</td>
+                <td class="col-num">5</td>
+            </tr>
+            <tr>
+                <td class="col-num">3</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">2</td>
+                <td class="col-num">18</td>
+            </tr>
+            <tr>
+                <td class="col-num">4</td>
+                <td><code class="lexema-pill">[</code></td>
+                <td><span class="badge-token">CORCHETE_ABRE</span></td>
+                <td class="col-num">2</td>
+                <td class="col-num">20</td>
+            </tr>
+            <tr>
+                <td class="col-num">5</td>
+                <td><code class="lexema-pill">{</code></td>
+                <td><span class="badge-token">LLAVE_ABRE</span></td>
+                <td class="col-num">3</td>
+                <td class="col-num">9</td>
+            </tr>
+            <tr>
+                <td class="col-num">6</td>
+                <td><code class="lexema-pill">"Operacion"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">4</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">7</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">4</td>
+                <td class="col-num">24</td>
+            </tr>
+            <tr>
+                <td class="col-num">8</td>
+                <td><code class="lexema-pill">"SUMA"</code></td>
+                <td><span class="badge-token">OPERADOR</span></td>
+                <td class="col-num">4</td>
+                <td class="col-num">26</td>
+            </tr>
+            <tr>
+                <td class="col-num">9</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">4</td>
+                <td class="col-num">32</td>
+            </tr>
+            <tr>
+                <td class="col-num">10</td>
+                <td><code class="lexema-pill">"Valor1"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">5</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">11</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">5</td>
+                <td class="col-num">21</td>
+            </tr>
+            <tr>
+                <td class="col-num">12</td>
+                <td><code class="lexema-pill">4.5</code></td>
+                <td><span class="badge-token">NUMERO_DECIMAL</span></td>
+                <td class="col-num">5</td>
+                <td class="col-num">23</td>
+            </tr>
+            <tr>
+                <td class="col-num">13</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">5</td>
+                <td class="col-num">26</td>
+            </tr>
+            <tr>
+                <td class="col-num">14</td>
+                <td><code class="lexema-pill">"Valor2"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">6</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">15</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">6</td>
+                <td class="col-num">21</td>
+            </tr>
+            <tr>
+                <td class="col-num">16</td>
+                <td><code class="lexema-pill">5.32</code></td>
+                <td><span class="badge-token">NUMERO_DECIMAL</span></td>
+                <td class="col-num">6</td>
+                <td class="col-num">23</td>
+            </tr>
+            <tr>
+                <td class="col-num">17</td>
+                <td><code class="lexema-pill">}</code></td>
+                <td><span class="badge-token">LLAVE_CIERRA</span></td>
+                <td class="col-num">7</td>
+                <td class="col-num">9</td>
+            </tr>
+            <tr>
+                <td class="col-num">18</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">7</td>
+                <td class="col-num">10</td>
+            </tr>
+            <tr>
+                <td class="col-num">19</td>
+                <td><code class="lexema-pill">{</code></td>
+                <td><span class="badge-token">LLAVE_ABRE</span></td>
+                <td class="col-num">8</td>
+                <td class="col-num">9</td>
+            </tr>
+            <tr>
+                <td class="col-num">20</td>
+                <td><code class="lexema-pill">"Operacion"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">9</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">21</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">9</td>
+                <td class="col-num">24</td>
+            </tr>
+            <tr>
+                <td class="col-num">22</td>
+                <td><code class="lexema-pill">"RESTA"</code></td>
+                <td><span class="badge-token">OPERADOR</span></td>
+                <td class="col-num">9</td>
+                <td class="col-num">26</td>
+            </tr>
+            <tr>
+                <td class="col-num">23</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">9</td>
+                <td class="col-num">33</td>
+            </tr>
+            <tr>
+                <td class="col-num">24</td>
+                <td><code class="lexema-pill">"Valor1"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">10</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">25</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">10</td>
+                <td class="col-num">21</td>
+            </tr>
+            <tr>
+                <td class="col-num">26</td>
+                <td><code class="lexema-pill">4.5</code></td>
+                <td><span class="badge-token">NUMERO_DECIMAL</span></td>
+                <td class="col-num">10</td>
+                <td class="col-num">23</td>
+            </tr>
+            <tr>
+                <td class="col-num">27</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">10</td>
+                <td class="col-num">26</td>
+            </tr>
+            <tr>
+                <td class="col-num">28</td>
+                <td><code class="lexema-pill">"Valor2"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">11</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">29</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">11</td>
+                <td class="col-num">21</td>
+            </tr>
+            <tr>
+                <td class="col-num">30</td>
+                <td><code class="lexema-pill">{</code></td>
+                <td><span class="badge-token">LLAVE_ABRE</span></td>
+                <td class="col-num">11</td>
+                <td class="col-num">23</td>
+            </tr>
+            <tr>
+                <td class="col-num">31</td>
+                <td><code class="lexema-pill">"Operacion"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">12</td>
+                <td class="col-num">17</td>
+            </tr>
+            <tr>
+                <td class="col-num">32</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">12</td>
+                <td class="col-num">28</td>
+            </tr>
+            <tr>
+                <td class="col-num">33</td>
+                <td><code class="lexema-pill">"POTENCIA"</code></td>
+                <td><span class="badge-token">OPERADOR</span></td>
+                <td class="col-num">12</td>
+                <td class="col-num">30</td>
+            </tr>
+            <tr>
+                <td class="col-num">34</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">12</td>
+                <td class="col-num">40</td>
+            </tr>
+            <tr>
+                <td class="col-num">35</td>
+                <td><code class="lexema-pill">"Valor1"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">13</td>
+                <td class="col-num">17</td>
+            </tr>
+            <tr>
+                <td class="col-num">36</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">13</td>
+                <td class="col-num">25</td>
+            </tr>
+            <tr>
+                <td class="col-num">37</td>
+                <td><code class="lexema-pill">10</code></td>
+                <td><span class="badge-token">NUMERO_ENTERO</span></td>
+                <td class="col-num">13</td>
+                <td class="col-num">27</td>
+            </tr>
+            <tr>
+                <td class="col-num">38</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">13</td>
+                <td class="col-num">29</td>
+            </tr>
+            <tr>
+                <td class="col-num">39</td>
+                <td><code class="lexema-pill">"Valor2"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">14</td>
+                <td class="col-num">17</td>
+            </tr>
+            <tr>
+                <td class="col-num">40</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">14</td>
+                <td class="col-num">25</td>
+            </tr>
+            <tr>
+                <td class="col-num">41</td>
+                <td><code class="lexema-pill">3</code></td>
+                <td><span class="badge-token">NUMERO_ENTERO</span></td>
+                <td class="col-num">14</td>
+                <td class="col-num">27</td>
+            </tr>
+            <tr>
+                <td class="col-num">42</td>
+                <td><code class="lexema-pill">}</code></td>
+                <td><span class="badge-token">LLAVE_CIERRA</span></td>
+                <td class="col-num">15</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">43</td>
+                <td><code class="lexema-pill">}</code></td>
+                <td><span class="badge-token">LLAVE_CIERRA</span></td>
+                <td class="col-num">16</td>
+                <td class="col-num">9</td>
+            </tr>
+            <tr>
+                <td class="col-num">44</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">16</td>
+                <td class="col-num">10</td>
+            </tr>
+            <tr>
+                <td class="col-num">45</td>
+                <td><code class="lexema-pill">{</code></td>
+                <td><span class="badge-token">LLAVE_ABRE</span></td>
+                <td class="col-num">17</td>
+                <td class="col-num">9</td>
+            </tr>
+            <tr>
+                <td class="col-num">46</td>
+                <td><code class="lexema-pill">"Operacion"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">18</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">47</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">18</td>
+                <td class="col-num">24</td>
+            </tr>
+            <tr>
+                <td class="col-num">48</td>
+                <td><code class="lexema-pill">"RAIZ"</code></td>
+                <td><span class="badge-token">OPERADOR</span></td>
+                <td class="col-num">18</td>
+                <td class="col-num">26</td>
+            </tr>
+            <tr>
+                <td class="col-num">49</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">18</td>
+                <td class="col-num">32</td>
+            </tr>
+            <tr>
+                <td class="col-num">50</td>
+                <td><code class="lexema-pill">"Valor1"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">19</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">51</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">19</td>
+                <td class="col-num">21</td>
+            </tr>
+            <tr>
+                <td class="col-num">52</td>
+                <td><code class="lexema-pill">81</code></td>
+                <td><span class="badge-token">NUMERO_ENTERO</span></td>
+                <td class="col-num">19</td>
+                <td class="col-num">23</td>
+            </tr>
+            <tr>
+                <td class="col-num">53</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">19</td>
+                <td class="col-num">25</td>
+            </tr>
+            <tr>
+                <td class="col-num">54</td>
+                <td><code class="lexema-pill">"Valor2"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">20</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">55</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">20</td>
+                <td class="col-num">21</td>
+            </tr>
+            <tr>
+                <td class="col-num">56</td>
+                <td><code class="lexema-pill">2</code></td>
+                <td><span class="badge-token">NUMERO_ENTERO</span></td>
+                <td class="col-num">20</td>
+                <td class="col-num">23</td>
+            </tr>
+            <tr>
+                <td class="col-num">57</td>
+                <td><code class="lexema-pill">}</code></td>
+                <td><span class="badge-token">LLAVE_CIERRA</span></td>
+                <td class="col-num">21</td>
+                <td class="col-num">9</td>
+            </tr>
+            <tr>
+                <td class="col-num">58</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">21</td>
+                <td class="col-num">10</td>
+            </tr>
+            <tr>
+                <td class="col-num">59</td>
+                <td><code class="lexema-pill">{</code></td>
+                <td><span class="badge-token">LLAVE_ABRE</span></td>
+                <td class="col-num">22</td>
+                <td class="col-num">9</td>
+            </tr>
+            <tr>
+                <td class="col-num">60</td>
+                <td><code class="lexema-pill">"Operacion"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">23</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">61</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">23</td>
+                <td class="col-num">24</td>
+            </tr>
+            <tr>
+                <td class="col-num">62</td>
+                <td><code class="lexema-pill">"MOD"</code></td>
+                <td><span class="badge-token">OPERADOR</span></td>
+                <td class="col-num">23</td>
+                <td class="col-num">26</td>
+            </tr>
+            <tr>
+                <td class="col-num">63</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">23</td>
+                <td class="col-num">31</td>
+            </tr>
+            <tr>
+                <td class="col-num">64</td>
+                <td><code class="lexema-pill">"Valor1"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">24</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">65</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">24</td>
+                <td class="col-num">21</td>
+            </tr>
+            <tr>
+                <td class="col-num">66</td>
+                <td><code class="lexema-pill">25</code></td>
+                <td><span class="badge-token">NUMERO_ENTERO</span></td>
+                <td class="col-num">24</td>
+                <td class="col-num">23</td>
+            </tr>
+            <tr>
+                <td class="col-num">67</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">24</td>
+                <td class="col-num">25</td>
+            </tr>
+            <tr>
+                <td class="col-num">68</td>
+                <td><code class="lexema-pill">"Valor2"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">25</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">69</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">25</td>
+                <td class="col-num">21</td>
+            </tr>
+            <tr>
+                <td class="col-num">70</td>
+                <td><code class="lexema-pill">4</code></td>
+                <td><span class="badge-token">NUMERO_ENTERO</span></td>
+                <td class="col-num">25</td>
+                <td class="col-num">23</td>
+            </tr>
+            <tr>
+                <td class="col-num">71</td>
+                <td><code class="lexema-pill">}</code></td>
+                <td><span class="badge-token">LLAVE_CIERRA</span></td>
+                <td class="col-num">26</td>
+                <td class="col-num">9</td>
+            </tr>
+            <tr>
+                <td class="col-num">72</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">26</td>
+                <td class="col-num">10</td>
+            </tr>
+            <tr>
+                <td class="col-num">73</td>
+                <td><code class="lexema-pill">{</code></td>
+                <td><span class="badge-token">LLAVE_ABRE</span></td>
+                <td class="col-num">27</td>
+                <td class="col-num">9</td>
+            </tr>
+            <tr>
+                <td class="col-num">74</td>
+                <td><code class="lexema-pill">"Operacion"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">28</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">75</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">28</td>
+                <td class="col-num">24</td>
+            </tr>
+            <tr>
+                <td class="col-num">76</td>
+                <td><code class="lexema-pill">"INVERSO"</code></td>
+                <td><span class="badge-token">OPERADOR</span></td>
+                <td class="col-num">28</td>
+                <td class="col-num">26</td>
+            </tr>
+            <tr>
+                <td class="col-num">77</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">28</td>
+                <td class="col-num">35</td>
+            </tr>
+            <tr>
+                <td class="col-num">78</td>
+                <td><code class="lexema-pill">"Valor1"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">29</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">79</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">29</td>
+                <td class="col-num">21</td>
+            </tr>
+            <tr>
+                <td class="col-num">80</td>
+                <td><code class="lexema-pill">4</code></td>
+                <td><span class="badge-token">NUMERO_ENTERO</span></td>
+                <td class="col-num">29</td>
+                <td class="col-num">23</td>
+            </tr>
+            <tr>
+                <td class="col-num">81</td>
+                <td><code class="lexema-pill">}</code></td>
+                <td><span class="badge-token">LLAVE_CIERRA</span></td>
+                <td class="col-num">30</td>
+                <td class="col-num">9</td>
+            </tr>
+            <tr>
+                <td class="col-num">82</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">30</td>
+                <td class="col-num">10</td>
+            </tr>
+            <tr>
+                <td class="col-num">83</td>
+                <td><code class="lexema-pill">{</code></td>
+                <td><span class="badge-token">LLAVE_ABRE</span></td>
+                <td class="col-num">31</td>
+                <td class="col-num">9</td>
+            </tr>
+            <tr>
+                <td class="col-num">84</td>
+                <td><code class="lexema-pill">"Operacion"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">32</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">85</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">32</td>
+                <td class="col-num">24</td>
+            </tr>
+            <tr>
+                <td class="col-num">86</td>
+                <td><code class="lexema-pill">"SENO"</code></td>
+                <td><span class="badge-token">OPERADOR</span></td>
+                <td class="col-num">32</td>
+                <td class="col-num">26</td>
+            </tr>
+            <tr>
+                <td class="col-num">87</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">32</td>
+                <td class="col-num">32</td>
+            </tr>
+            <tr>
+                <td class="col-num">88</td>
+                <td><code class="lexema-pill">"Valor1"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">33</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">89</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">33</td>
+                <td class="col-num">21</td>
+            </tr>
+            <tr>
+                <td class="col-num">90</td>
+                <td><code class="lexema-pill">90</code></td>
+                <td><span class="badge-token">NUMERO_ENTERO</span></td>
+                <td class="col-num">33</td>
+                <td class="col-num">23</td>
+            </tr>
+            <tr>
+                <td class="col-num">91</td>
+                <td><code class="lexema-pill">}</code></td>
+                <td><span class="badge-token">LLAVE_CIERRA</span></td>
+                <td class="col-num">34</td>
+                <td class="col-num">9</td>
+            </tr>
+            <tr>
+                <td class="col-num">92</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">34</td>
+                <td class="col-num">10</td>
+            </tr>
+            <tr>
+                <td class="col-num">93</td>
+                <td><code class="lexema-pill">{</code></td>
+                <td><span class="badge-token">LLAVE_ABRE</span></td>
+                <td class="col-num">35</td>
+                <td class="col-num">9</td>
+            </tr>
+            <tr>
+                <td class="col-num">94</td>
+                <td><code class="lexema-pill">"Operacion"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">36</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">95</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">36</td>
+                <td class="col-num">24</td>
+            </tr>
+            <tr>
+                <td class="col-num">96</td>
+                <td><code class="lexema-pill">"COSENO"</code></td>
+                <td><span class="badge-token">OPERADOR</span></td>
+                <td class="col-num">36</td>
+                <td class="col-num">26</td>
+            </tr>
+            <tr>
+                <td class="col-num">97</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">36</td>
+                <td class="col-num">34</td>
+            </tr>
+            <tr>
+                <td class="col-num">98</td>
+                <td><code class="lexema-pill">"Valor1"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">37</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">99</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">37</td>
+                <td class="col-num">21</td>
+            </tr>
+            <tr>
+                <td class="col-num">100</td>
+                <td><code class="lexema-pill">0</code></td>
+                <td><span class="badge-token">NUMERO_ENTERO</span></td>
+                <td class="col-num">37</td>
+                <td class="col-num">23</td>
+            </tr>
+            <tr>
+                <td class="col-num">101</td>
+                <td><code class="lexema-pill">}</code></td>
+                <td><span class="badge-token">LLAVE_CIERRA</span></td>
+                <td class="col-num">38</td>
+                <td class="col-num">9</td>
+            </tr>
+            <tr>
+                <td class="col-num">102</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">38</td>
+                <td class="col-num">10</td>
+            </tr>
+            <tr>
+                <td class="col-num">103</td>
+                <td><code class="lexema-pill">{</code></td>
+                <td><span class="badge-token">LLAVE_ABRE</span></td>
+                <td class="col-num">39</td>
+                <td class="col-num">9</td>
+            </tr>
+            <tr>
+                <td class="col-num">104</td>
+                <td><code class="lexema-pill">"Operacion"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">40</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">105</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">40</td>
+                <td class="col-num">24</td>
+            </tr>
+            <tr>
+                <td class="col-num">106</td>
+                <td><code class="lexema-pill">"TANGENTE"</code></td>
+                <td><span class="badge-token">OPERADOR</span></td>
+                <td class="col-num">40</td>
+                <td class="col-num">26</td>
+            </tr>
+            <tr>
+                <td class="col-num">107</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">40</td>
+                <td class="col-num">36</td>
+            </tr>
+            <tr>
+                <td class="col-num">108</td>
+                <td><code class="lexema-pill">"Valor1"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">41</td>
+                <td class="col-num">13</td>
+            </tr>
+            <tr>
+                <td class="col-num">109</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">41</td>
+                <td class="col-num">21</td>
+            </tr>
+            <tr>
+                <td class="col-num">110</td>
+                <td><code class="lexema-pill">45</code></td>
+                <td><span class="badge-token">NUMERO_ENTERO</span></td>
+                <td class="col-num">41</td>
+                <td class="col-num">23</td>
+            </tr>
+            <tr>
+                <td class="col-num">111</td>
+                <td><code class="lexema-pill">}</code></td>
+                <td><span class="badge-token">LLAVE_CIERRA</span></td>
+                <td class="col-num">42</td>
+                <td class="col-num">9</td>
+            </tr>
+            <tr>
+                <td class="col-num">112</td>
+                <td><code class="lexema-pill">]</code></td>
+                <td><span class="badge-token">CORCHETE_CIERRA</span></td>
+                <td class="col-num">43</td>
+                <td class="col-num">5</td>
+            </tr>
+            <tr>
+                <td class="col-num">113</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">43</td>
+                <td class="col-num">6</td>
+            </tr>
+            <tr>
+                <td class="col-num">114</td>
+                <td><code class="lexema-pill">"Texto"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">44</td>
+                <td class="col-num">5</td>
+            </tr>
+            <tr>
+                <td class="col-num">115</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">44</td>
+                <td class="col-num">12</td>
+            </tr>
+            <tr>
+                <td class="col-num">116</td>
+                <td><code class="lexema-pill">"Resultado de operaciones"</code></td>
+                <td><span class="badge-token">CADENA</span></td>
+                <td class="col-num">44</td>
+                <td class="col-num">14</td>
+            </tr>
+            <tr>
+                <td class="col-num">117</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">44</td>
+                <td class="col-num">40</td>
+            </tr>
+            <tr>
+                <td class="col-num">118</td>
+                <td><code class="lexema-pill">"Color-Fondo-Nodo"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">45</td>
+                <td class="col-num">5</td>
+            </tr>
+            <tr>
+                <td class="col-num">119</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">45</td>
+                <td class="col-num">23</td>
+            </tr>
+            <tr>
+                <td class="col-num">120</td>
+                <td><code class="lexema-pill">"Amarillo"</code></td>
+                <td><span class="badge-token">CADENA</span></td>
+                <td class="col-num">45</td>
+                <td class="col-num">25</td>
+            </tr>
+            <tr>
+                <td class="col-num">121</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">45</td>
+                <td class="col-num">35</td>
+            </tr>
+            <tr>
+                <td class="col-num">122</td>
+                <td><code class="lexema-pill">"Color-Fuente-Nodo"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">46</td>
+                <td class="col-num">5</td>
+            </tr>
+            <tr>
+                <td class="col-num">123</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">46</td>
+                <td class="col-num">24</td>
+            </tr>
+            <tr>
+                <td class="col-num">124</td>
+                <td><code class="lexema-pill">"Rojo"</code></td>
+                <td><span class="badge-token">CADENA</span></td>
+                <td class="col-num">46</td>
+                <td class="col-num">26</td>
+            </tr>
+            <tr>
+                <td class="col-num">125</td>
+                <td><code class="lexema-pill">;</code></td>
+                <td><span class="badge-token">PUNTO_Y_COMA</span></td>
+                <td class="col-num">46</td>
+                <td class="col-num">32</td>
+            </tr>
+            <tr>
+                <td class="col-num">126</td>
+                <td><code class="lexema-pill">"Forma-Nodo"</code></td>
+                <td><span class="badge-token">PALABRA_CLAVE</span></td>
+                <td class="col-num">47</td>
+                <td class="col-num">5</td>
+            </tr>
+            <tr>
+                <td class="col-num">127</td>
+                <td><code class="lexema-pill">:</code></td>
+                <td><span class="badge-token">DOS_PUNTOS</span></td>
+                <td class="col-num">47</td>
+                <td class="col-num">17</td>
+            </tr>
+            <tr>
+                <td class="col-num">128</td>
+                <td><code class="lexema-pill">"Circulo"</code></td>
+                <td><span class="badge-token">CADENA</span></td>
+                <td class="col-num">47</td>
+                <td class="col-num">19</td>
+            </tr>
+            <tr>
+                <td class="col-num">129</td>
+                <td><code class="lexema-pill">}</code></td>
+                <td><span class="badge-token">LLAVE_CIERRA</span></td>
+                <td class="col-num">48</td>
+                <td class="col-num">1</td>
+            </tr></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <h2 class="section-title"><span class="section-num">02</span> Tabla de Errores</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Categoría</th>
+                            <th>Lexema Relacionado</th>
+                            <th>Descripción</th>
+                            <th>Fila</th>
+                            <th>Columna</th>
+                        </tr>
+                    </thead>
+                    <tbody><tr><td colspan="6" class="empty-msg">No se detectaron errores en el archivo analizado.</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <h2 class="section-title"><span class="section-num">03</span> Tabla de Operaciones</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Operación</th>
+                            <th>Operandos</th>
+                            <th>Resultado</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            <tr>
+                <td class="col-num">1</td>
+                <td><strong>SUMA</strong></td>
+                <td>Valor1=4.5, Valor2=5.32</td>
+                <td class="col-res">9.82</td>
+                <td><span class="status-ok">Exitosa</span></td>
+            </tr>
+            <tr>
+                <td class="col-num">2</td>
+                <td><strong>RESTA</strong></td>
+                <td>Valor1=4.5, Valor2=POTENCIA(...)</td>
+                <td class="col-res">-995.5</td>
+                <td><span class="status-ok">Exitosa</span></td>
+            </tr>
+            <tr>
+                <td class="col-num">3</td>
+                <td><strong>RAIZ</strong></td>
+                <td>Valor1=81, Valor2=2</td>
+                <td class="col-res">9.0</td>
+                <td><span class="status-ok">Exitosa</span></td>
+            </tr>
+            <tr>
+                <td class="col-num">4</td>
+                <td><strong>MOD</strong></td>
+                <td>Valor1=25, Valor2=4</td>
+                <td class="col-res">1</td>
+                <td><span class="status-ok">Exitosa</span></td>
+            </tr>
+            <tr>
+                <td class="col-num">5</td>
+                <td><strong>INVERSO</strong></td>
+                <td>Valor1=4</td>
+                <td class="col-res">0.25</td>
+                <td><span class="status-ok">Exitosa</span></td>
+            </tr>
+            <tr>
+                <td class="col-num">6</td>
+                <td><strong>SENO</strong></td>
+                <td>Valor1=90</td>
+                <td class="col-res">1.0</td>
+                <td><span class="status-ok">Exitosa</span></td>
+            </tr>
+            <tr>
+                <td class="col-num">7</td>
+                <td><strong>COSENO</strong></td>
+                <td>Valor1=0</td>
+                <td class="col-res">1.0</td>
+                <td><span class="status-ok">Exitosa</span></td>
+            </tr>
+            <tr>
+                <td class="col-num">8</td>
+                <td><strong>TANGENTE</strong></td>
+                <td>Valor1=45</td>
+                <td class="col-res">1.0</td>
+                <td><span class="status-ok">Exitosa</span></td>
+            </tr></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <h2 class="section-title"><span class="section-num">04</span> Árboles de Operaciones Válidas</h2>
+            
+                <div class="tree-card">
+                    <div class="tree-header">
+                        <span class="tree-title">Operación #1 · SUMA</span>
+                        <span class="tree-result">Resultado: 9.82</span>
+                    </div>
+                    <div class="tree-canvas">
+                        <svg width="340" height="270" xmlns="http://www.w3.org/2000/svg"><line x1="170.0" y1="52" x2="95.0" y2="157" stroke="#000000" stroke-width="2"/><line x1="170.0" y1="52" x2="245.0" y2="157" stroke="#000000" stroke-width="2"/><ellipse cx="95.0" cy="157" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="95.0" y="162" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold">4.5</text><ellipse cx="245.0" cy="157" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="245.0" y="162" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold">5.32</text><ellipse cx="170.0" cy="52" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="170.0" y="48" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold">SUMA</text><text x="170.0" y="66" text-anchor="middle" fill="#8C2B32" font-family="Consolas, monospace" font-size="12" font-weight="bold">(9.82)</text></svg>
+                    </div>
+                </div>
+                <div class="tree-card">
+                    <div class="tree-header">
+                        <span class="tree-title">Operación #2 · RESTA</span>
+                        <span class="tree-result">Resultado: -995.5</span>
+                    </div>
+                    <div class="tree-canvas">
+                        <svg width="460" height="385" xmlns="http://www.w3.org/2000/svg"><line x1="230.0" y1="52" x2="125.0" y2="157" stroke="#000000" stroke-width="2"/><line x1="230.0" y1="52" x2="335.0" y2="157" stroke="#000000" stroke-width="2"/><ellipse cx="125.0" cy="157" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="125.0" y="162" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold">4.5</text><line x1="335.0" y1="157" x2="282.5" y2="262" stroke="#000000" stroke-width="2"/><line x1="335.0" y1="157" x2="387.5" y2="262" stroke="#000000" stroke-width="2"/><ellipse cx="282.5" cy="262" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="282.5" y="267" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold">10</text><ellipse cx="387.5" cy="262" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="387.5" y="267" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold">3</text><ellipse cx="335.0" cy="157" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="335.0" y="153" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold">POTENCIA</text><text x="335.0" y="171" text-anchor="middle" fill="#8C2B32" font-family="Consolas, monospace" font-size="12" font-weight="bold">(1000.0)</text><ellipse cx="230.0" cy="52" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="230.0" y="48" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold">RESTA</text><text x="230.0" y="66" text-anchor="middle" fill="#8C2B32" font-family="Consolas, monospace" font-size="12" font-weight="bold">(-995.5)</text></svg>
+                    </div>
+                </div>
+                <div class="tree-card">
+                    <div class="tree-header">
+                        <span class="tree-title">Operación #3 · RAIZ</span>
+                        <span class="tree-result">Resultado: 9.0</span>
+                    </div>
+                    <div class="tree-canvas">
+                        <svg width="340" height="270" xmlns="http://www.w3.org/2000/svg"><line x1="170.0" y1="52" x2="95.0" y2="157" stroke="#000000" stroke-width="2"/><line x1="170.0" y1="52" x2="245.0" y2="157" stroke="#000000" stroke-width="2"/><ellipse cx="95.0" cy="157" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="95.0" y="162" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold">81</text><ellipse cx="245.0" cy="157" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="245.0" y="162" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold">2</text><ellipse cx="170.0" cy="52" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="170.0" y="48" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold">RAIZ</text><text x="170.0" y="66" text-anchor="middle" fill="#8C2B32" font-family="Consolas, monospace" font-size="12" font-weight="bold">(9.0)</text></svg>
+                    </div>
+                </div>
+                <div class="tree-card">
+                    <div class="tree-header">
+                        <span class="tree-title">Operación #4 · MOD</span>
+                        <span class="tree-result">Resultado: 1</span>
+                    </div>
+                    <div class="tree-canvas">
+                        <svg width="340" height="270" xmlns="http://www.w3.org/2000/svg"><line x1="170.0" y1="52" x2="95.0" y2="157" stroke="#000000" stroke-width="2"/><line x1="170.0" y1="52" x2="245.0" y2="157" stroke="#000000" stroke-width="2"/><ellipse cx="95.0" cy="157" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="95.0" y="162" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold">25</text><ellipse cx="245.0" cy="157" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="245.0" y="162" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold">4</text><ellipse cx="170.0" cy="52" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="170.0" y="48" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold">MOD</text><text x="170.0" y="66" text-anchor="middle" fill="#8C2B32" font-family="Consolas, monospace" font-size="12" font-weight="bold">(1)</text></svg>
+                    </div>
+                </div>
+                <div class="tree-card">
+                    <div class="tree-header">
+                        <span class="tree-title">Operación #5 · INVERSO</span>
+                        <span class="tree-result">Resultado: 0.25</span>
+                    </div>
+                    <div class="tree-canvas">
+                        <svg width="340" height="270" xmlns="http://www.w3.org/2000/svg"><line x1="170.0" y1="52" x2="170.0" y2="157" stroke="#000000" stroke-width="2"/><ellipse cx="170.0" cy="157" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="170.0" y="162" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold">4</text><ellipse cx="170.0" cy="52" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="170.0" y="48" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold">INVERSO</text><text x="170.0" y="66" text-anchor="middle" fill="#8C2B32" font-family="Consolas, monospace" font-size="12" font-weight="bold">(0.25)</text></svg>
+                    </div>
+                </div>
+                <div class="tree-card">
+                    <div class="tree-header">
+                        <span class="tree-title">Operación #6 · SENO</span>
+                        <span class="tree-result">Resultado: 1.0</span>
+                    </div>
+                    <div class="tree-canvas">
+                        <svg width="340" height="270" xmlns="http://www.w3.org/2000/svg"><line x1="170.0" y1="52" x2="170.0" y2="157" stroke="#000000" stroke-width="2"/><ellipse cx="170.0" cy="157" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="170.0" y="162" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold">90</text><ellipse cx="170.0" cy="52" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="170.0" y="48" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold">SENO</text><text x="170.0" y="66" text-anchor="middle" fill="#8C2B32" font-family="Consolas, monospace" font-size="12" font-weight="bold">(1.0)</text></svg>
+                    </div>
+                </div>
+                <div class="tree-card">
+                    <div class="tree-header">
+                        <span class="tree-title">Operación #7 · COSENO</span>
+                        <span class="tree-result">Resultado: 1.0</span>
+                    </div>
+                    <div class="tree-canvas">
+                        <svg width="340" height="270" xmlns="http://www.w3.org/2000/svg"><line x1="170.0" y1="52" x2="170.0" y2="157" stroke="#000000" stroke-width="2"/><ellipse cx="170.0" cy="157" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="170.0" y="162" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold">0</text><ellipse cx="170.0" cy="52" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="170.0" y="48" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold">COSENO</text><text x="170.0" y="66" text-anchor="middle" fill="#8C2B32" font-family="Consolas, monospace" font-size="12" font-weight="bold">(1.0)</text></svg>
+                    </div>
+                </div>
+                <div class="tree-card">
+                    <div class="tree-header">
+                        <span class="tree-title">Operación #8 · TANGENTE</span>
+                        <span class="tree-result">Resultado: 1.0</span>
+                    </div>
+                    <div class="tree-canvas">
+                        <svg width="340" height="270" xmlns="http://www.w3.org/2000/svg"><line x1="170.0" y1="52" x2="170.0" y2="157" stroke="#000000" stroke-width="2"/><ellipse cx="170.0" cy="157" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="170.0" y="162" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold">45</text><ellipse cx="170.0" cy="52" rx="66" ry="29" fill="#FFF176" stroke="#000000" stroke-width="2"/><text x="170.0" y="48" text-anchor="middle" fill="#8C2B32" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold">TANGENTE</text><text x="170.0" y="66" text-anchor="middle" fill="#8C2B32" font-family="Consolas, monospace" font-size="12" font-weight="bold">(1.0)</text></svg>
+                    </div>
+                </div>
+        </section>
+    </main>
+</body>
+</html>

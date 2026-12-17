@@ -1,0 +1,52 @@
+[
+    {
+        "descripcion": "[Léxico] Carácter no reconocido o inválido en LSON: ','",
+        "fila": 4,
+        "columna": 32
+    },
+    {
+        "descripcion": "[Léxico] Cadena de texto sin cerrar antes del salto de línea.",
+        "fila": 18,
+        "columna": 14
+    },
+    {
+        "descripcion": "[Estructura] Se esperaba ';' después del par clave-valor.",
+        "fila": 5,
+        "columna": 13
+    },
+    {
+        "descripcion": "[Estructura] Se esperaba token de tipo LLAVE_CIERRA, pero se encontró '\"Valor1\"'.",
+        "fila": 5,
+        "columna": 13
+    },
+    {
+        "descripcion": "[Estructura] Las operaciones dentro de '[]' deben separarse con ';'.",
+        "fila": 5,
+        "columna": 13
+    },
+    {
+        "descripcion": "[Estructura] Se esperaba token de tipo CORCHETE_CIERRA, pero se encontró '\"Valor1\"'.",
+        "fila": 5,
+        "columna": 13
+    },
+    {
+        "descripcion": "[Estructura] Se esperaba ';' para separar los elementos del objeto.",
+        "fila": 5,
+        "columna": 13
+    },
+    {
+        "descripcion": "[Estructura] Se esperaba token de tipo LLAVE_CIERRA, pero se encontró '\"Valor1\"'.",
+        "fila": 5,
+        "columna": 13
+    },
+    {
+        "descripcion": "[Estructura] Contenido inesperado después de cerrar el objeto raíz.",
+        "fila": 5,
+        "columna": 13
+    },
+    {
+        "descripcion": "[Estructura] La operación binaria 'SUMA' requiere exactamente Valor1 y Valor2.",
+        "fila": 4,
+        "columna": 26
+    }
+]
